@@ -888,10 +888,10 @@ def design(people, peaks):
     city = City(people, peaks, spacing=1.1)
     sel, cc = greedy(city, cov_t, det_t, cut_t, A=1800.0, B=0.03, C=0.6, verbose=False)
     sel, cc = prune(city, sel, cc, cov_t, det_t, cut_t, verbose=False)
-    lns_iters = 6 if city.n > 2000 else (9 if city.n > 1700 else 12)
+    lns_iters = 9 if city.n > 2000 else (12 if city.n > 1700 else 18)
     sel, cc = lns(city, sel, cc, cov_t, det_t, cut_t, iters=lns_iters, seed=7, verbose=False)
     # anneal from LNS solution; keep whichever feasible solution is shorter
-    anneal_steps = 6000 if city.n > 2000 else 9000
+    anneal_steps = 9000 if city.n > 2000 else 14000
     X, edges, bm = anneal(city, sel, cov_t, det_t, cut_t, steps=anneal_steps, seed=11, verbose=False)
     m0 = city.metrics(sel, cc)
     feasible0 = m0['connected'] and m0['cov'] >= cov_t and m0['detour'] <= det_t and m0['cut'] <= cut_t
